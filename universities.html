@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Universities - EduConnect</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/universities.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html"><h2>🎓 EduConnect</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="universities.html" class="active">Universities</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn btn-primary btn-small">Login</a></li>
+                <li><a href="register.html" class="btn btn-secondary btn-small">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <section class="universities-section">
+        <div class="container">
+            <h1>Browse Universities</h1>
+            <p class="subtitle">Discover top universities and find your perfect study destination</p>
+
+            
+            <div id="message" class="message hidden"></div>
+
+            
+            <div class="filters-container">
+                <div class="filter-group">
+                    <input type="text" 
+                           id="searchInput" 
+                           class="search-input" 
+                           placeholder="🔍 Search universities, cities, countries...">
+                </div>
+                <div class="filter-group">
+                    <select id="countryFilter" class="filter-select">
+                        <option value="">All Countries</option>
+                        <option value="USA">USA</option>
+                        <option value="UK">UK</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Germany">Germany</option>
+                        <option value="France">France</option>
+                        <option value="Netherlands">Netherlands</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="degreeFilter" class="filter-select">
+                        <option value="">All Degrees</option>
+                        <option value="Bachelor">Bachelor</option>
+                        <option value="Master">Master</option>
+                        <option value="PhD">PhD</option>
+                        <option value="Diploma">Diploma</option>
+                    </select>
+                </div>
+                <button id="resetFilters" class="btn btn-secondary">Reset</button>
+            </div>
+
+            
+            <div class="universities-grid" id="universitiesGrid">
+                
+            </div>
+
+            
+            <div id="noResults" class="no-results hidden">
+                <p>No universities found matching your criteria.</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About EduConnect</h3>
+                    <p>Your trusted partner in international education consultancy.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="universities.html">Universities</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📧 info@educonnect.com</li>
+                        <li>📞 +880 123 456 789</li>
+                        <li>📍 Dhaka, Bangladesh</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EduConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <div id="courseModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalUniversityName" style="margin-bottom: 1.5rem; color: var(--primary-color);"></h2>
+            <div id="modalCoursesList" class="courses-list">
+                
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/universities.js"></script>
+</body>
+</html>

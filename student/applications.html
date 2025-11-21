@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - EduConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/student-applications.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html"><h2>🎓 EduConnect</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="applications.html" class="active">Applications</a></li>
+                <li><a href="inquiries.html">Inquiries</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="#" id="logoutBtn" class="btn btn-danger btn-small">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <div class="applications-container">
+        <div class="container">
+            
+            <div class="page-header">
+                <h1>My Applications</h1>
+                <p>Track and manage your university applications</p>
+            </div>
+
+            
+            <div id="message" class="message hidden"></div>
+
+            
+            <div class="filters-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by university or course...">
+                </div>
+                <select id="statusFilter" class="filter-select">
+                    <option value="">All Status</option>
+                    <option value="Draft">Draft</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Accepted">Accepted</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+                <button id="resetFilters" class="btn btn-secondary">Reset</button>
+                <a href="../universities.html" class="btn btn-primary">+ New Application</a>
+            </div>
+
+            
+            <div class="applications-grid" id="applicationsGrid">
+                
+            </div>
+
+            
+            <div id="emptyState" class="empty-applications hidden">
+                <div class="empty-applications-icon">📋</div>
+                <h3>No Applications Yet</h3>
+                <p>Start your journey by browsing universities and submitting applications</p>
+                <a href="../universities.html" class="btn btn-primary btn-large">Browse Universities</a>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+    <div id="applicationModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div id="modalContent">
+                
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/student-applications.js"></script>
+</body>
+</html>

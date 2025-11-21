@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Students - EduConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/consultant-students.css">
+</head>
+<body>
+   
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html"><h2>🎓 EduConnect</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="students.html" class="active">Students</a></li>
+                <li><a href="applications.html">Applications</a></li>
+                <li><a href="#" id="logoutBtn" class="btn btn-danger btn-small">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <div class="students-container">
+        <div class="container">
+            
+            <div class="page-header">
+                <h1>My Students</h1>
+            </div>
+
+           
+            <div id="message" class="message hidden"></div>
+
+            
+            <div class="search-filters">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by name or email...">
+                </div>
+                <div class="filter-group">
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <button id="resetFilters" class="btn btn-secondary">Reset</button>
+            </div>
+
+            
+            <div class="students-grid" id="studentsGrid">
+                
+            </div>
+
+            
+            <div id="emptyState" class="empty-students hidden">
+                <div class="empty-students-icon">👥</div>
+                <h3>No Students Assigned</h3>
+                <p>You don't have any students assigned to you yet</p>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+    <div id="studentModal" class="modal hidden">
+        <div class="modal-content student-detail">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div id="modalContent">
+                
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/consultant-students.js"></script>
+</body>
+</html>

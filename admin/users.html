@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students - EduConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/admin-users.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html"><h2>🎓 EduConnect</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="users.html" class="active">Students</a></li>
+                <li><a href="consultants.html">Consultants</a></li>
+                <li><a href="universities.html">Universities</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="#" id="logoutBtn" class="btn btn-danger btn-small">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <div class="users-container">
+        <div class="container">
+            
+            <div class="page-header">
+                <h1>Manage Students</h1>
+                <div class="page-actions">
+                    <button id="exportBtn" class="btn btn-secondary">📥 Export</button>
+                </div>
+            </div>
+
+            
+            <div id="message" class="message hidden"></div>
+
+            
+            <div class="search-filters">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="searchInput">Search</label>
+                        <input type="text" id="searchInput" placeholder="Search by name or email...">
+                    </div>
+                    <div class="filter-group">
+                        <label for="countryFilter">Country</label>
+                        <select id="countryFilter">
+                            <option value="">All Countries</option>
+                            <option value="Bangladesh">Bangladesh</option>
+                            <option value="India">India</option>
+                            <option value="Pakistan">Pakistan</option>
+                            <option value="Nepal">Nepal</option>
+                            <option value="Sri Lanka">Sri Lanka</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="statusFilter">Status</label>
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <button id="resetFilters" class="btn btn-secondary btn-block">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="users-stats">
+                <div class="stat-card-small total">
+                    <div class="stat-small-value" id="totalUsers">0</div>
+                    <div class="stat-small-label">Total Students</div>
+                </div>
+                <div class="stat-card-small active">
+                    <div class="stat-small-value" id="activeUsers">0</div>
+                    <div class="stat-small-label">Active</div>
+                </div>
+                <div class="stat-card-small inactive">
+                    <div class="stat-small-value" id="inactiveUsers">0</div>
+                    <div class="stat-small-label">Inactive</div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-small-value" id="unassignedUsers">0</div>
+                    <div class="stat-small-label">Unassigned</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>All Students</h2>
+                    <div class="table-actions">
+                        <button id="bulkAssignBtn" class="btn btn-primary btn-small" disabled>Assign Consultant</button>
+                    </div>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll"></th>
+                            <th>Student</th>
+                            <th>Country</th>
+                            <th>Consultant</th>
+                            <th>Applications</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        
+                    </tbody>
+                </table>
+                <div class="pagination">
+                    <div class="pagination-info">
+                        Showing <span id="showingStart">0</span> to <span id="showingEnd">0</span> of <span id="totalCount">0</span> students
+                    </div>
+                    <div class="pagination-buttons">
+                        <button id="prevBtn" class="btn btn-secondary btn-small" disabled>Previous</button>
+                        <button id="nextBtn" class="btn btn-secondary btn-small" disabled>Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+    <div id="userDetailModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="closeUserDetailModal">&times;</span>
+            <h2>Student Details</h2>
+            <div id="userDetailContent">
+                
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="assignConsultantModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="closeAssignModal">&times;</span>
+            <h2>Assign Consultant</h2>
+            <form id="assignConsultantForm" class="assign-form">
+                <div class="form-group">
+                    <label>Student(s)</label>
+                    <div id="selectedStudents" style="padding: 1rem; background-color: var(--light-color); border-radius: var(--border-radius); margin-bottom: 1rem;">
+                        
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Select Consultant *</label>
+                    <div class="consultant-list" id="consultantList">
+                       
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Assign Consultant</button>
+            </form>
+        </div>
+    </div>
+
+   
+    <div id="changeStatusModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="closeStatusModal">&times;</span>
+            <h2>Change Student Status</h2>
+            <form id="changeStatusForm">
+                <div class="form-group">
+                    <label>Student</label>
+                    <input type="text" id="statusStudentName" readonly style="background-color: var(--light-color);">
+                </div>
+                <div class="form-group">
+                    <label>Select Status *</label>
+                    <select id="newStatus" required>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="statusReason">Reason (Optional)</label>
+                    <textarea id="statusReason" rows="3" placeholder="Enter reason for status change..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Update Status</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../js/admin-users.js"></script>
+</body>
+</html>

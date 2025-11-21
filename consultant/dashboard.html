@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultant Dashboard - EduConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/consultant-dashboard.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html"><h2>🎓 EduConnect</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="students.html">Students</a></li>
+                <li><a href="applications.html">Applications</a></li>
+                <li><a href="#" id="logoutBtn" class="btn btn-danger btn-small">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+   
+    <div class="dashboard-container">
+        <div class="container">
+            
+            <div class="dashboard-header">
+                <h1>Consultant Dashboard 👨‍💼</h1>
+                <p>Manage your students and track their progress</p>
+            </div>
+
+            
+            <div id="message" class="message hidden"></div>
+
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">👥</span>
+                        <span class="stat-title">Total Students</span>
+                    </div>
+                    <h2 class="stat-value" id="totalStudents">0</h2>
+                    <div class="stat-trend up" id="studentsTrend">↑ 5% from last month</div>
+                </div>
+
+                <div class="stat-card primary">
+                    <div class="stat-header">
+                        <span class="stat-icon">📝</span>
+                        <span class="stat-title">Active Applications</span>
+                    </div>
+                    <h2 class="stat-value" id="activeApplications">0</h2>
+                    <div class="stat-trend up">↑ Processing</div>
+                </div>
+
+                <div class="stat-card warning">
+                    <div class="stat-header">
+                        <span class="stat-icon">⏳</span>
+                        <span class="stat-title">Pending Inquiries</span>
+                    </div>
+                    <h2 class="stat-value" id="pendingInquiries">0</h2>
+                    <div class="stat-trend">Awaiting response</div>
+                </div>
+
+                <div class="stat-card success">
+                    <div class="stat-header">
+                        <span class="stat-icon">✅</span>
+                        <span class="stat-title">Success Rate</span>
+                    </div>
+                    <h2 class="stat-value" id="successRate">0%</h2>
+                    <div class="stat-trend up">↑ Excellent</div>
+                </div>
+            </div>
+
+           
+            <div class="content-layout">
+                
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Recent Activities</h2>
+                        <a href="students.html" class="btn btn-secondary btn-small">View All</a>
+                    </div>
+                    <div class="section-body">
+                        <div class="activities-list" id="activitiesList">
+                            
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div>
+                    
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h2>Pending Tasks</h2>
+                        </div>
+                        <div class="section-body">
+                            <div class="tasks-list" id="tasksList">
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                  
+                    <div class="section-card" style="margin-top: 1.5rem;">
+                        <div class="section-header">
+                            <h2>Performance</h2>
+                        </div>
+                        <div class="section-body">
+                            <div class="performance-metrics">
+                                <div class="metric-item">
+                                    <div class="metric-value" id="avgResponseTime">2h</div>
+                                    <div class="metric-label">Avg Response Time</div>
+                                    <div class="metric-trend up">↑ Faster than average</div>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-value" id="successfulApps">15</div>
+                                    <div class="metric-label">Successful Apps</div>
+                                    <div class="metric-trend up">↑ This month</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="../js/consultant-dashboard.js"></script>
+</body>
+</html>

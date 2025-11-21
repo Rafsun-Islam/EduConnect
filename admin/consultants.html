@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Consultants - EduConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/admin-consultants.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html"><h2>🎓 EduConnect</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="users.html">Students</a></li>
+                <li><a href="consultants.html" class="active">Consultants</a></li>
+                <li><a href="universities.html">Universities</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="#" id="logoutBtn" class="btn btn-danger btn-small">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <div class="consultants-container">
+        <div class="container">
+            
+            <div class="page-header">
+                <h1>Manage Consultants</h1>
+                <button id="addConsultantBtn" class="btn btn-primary">+ Add Consultant</button>
+            </div>
+
+            
+            <div id="message" class="message hidden"></div>
+
+            
+            <div class="consultants-grid" id="consultantsGrid">
+                
+            </div>
+
+            
+            <div id="emptyState" class="empty-consultants hidden">
+                <div class="empty-consultants-icon">👨‍💼</div>
+                <h3>No Consultants Yet</h3>
+                <p>Add your first consultant to start managing students</p>
+                <button class="btn btn-primary btn-large" onclick="document.getElementById('addConsultantBtn').click()">Add Consultant</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+    <div id="consultantModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 id="modalTitle">Add New Consultant</h2>
+            <form id="consultantForm" class="consultant-form">
+                <div class="form-section">
+                    <h3>Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <input type="password" id="password" required>
+                            <small>Minimum 6 characters</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Years of Experience</label>
+                            <input type="number" id="experience" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Specialization</h3>
+                    <div class="form-group">
+                        <label>Select specialization areas</label>
+                        <div class="specialization-selector" id="specializationSelector">
+                            <div class="specialization-option">
+                                <input type="checkbox" id="spec-usa" value="USA">
+                                <label for="spec-usa">USA</label>
+                            </div>
+                            <div class="specialization-option">
+                                <input type="checkbox" id="spec-uk" value="UK">
+                                <label for="spec-uk">UK</label>
+                            </div>
+                            <div class="specialization-option">
+                                <input type="checkbox" id="spec-canada" value="Canada">
+                                <label for="spec-canada">Canada</label>
+                            </div>
+                            <div class="specialization-option">
+                                <input type="checkbox" id="spec-australia" value="Australia">
+                                <label for="spec-australia">Australia</label>
+                            </div>
+                            <div class="specialization-option">
+                                <input type="checkbox" id="spec-germany" value="Germany">
+                                <label for="spec-germany">Germany</label>
+                            </div>
+                            <div class="specialization-option">
+                                <input type="checkbox" id="spec-europe" value="Europe">
+                                <label for="spec-europe">Europe</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Availability Status</h3>
+                    <div class="form-group">
+                        <select id="availability">
+                            <option value="available">Available</option>
+                            <option value="busy">Busy</option>
+                            <option value="unavailable">Unavailable</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Save Consultant</button>
+            </form>
+        </div>
+    </div>
+
+    
+    <div id="viewConsultantModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="closeViewModal">&times;</span>
+            <div id="consultantDetailsContent">
+                
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="assignStudentsModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="closeAssignModal">&times;</span>
+            <h2>Assign Students</h2>
+            <form id="assignStudentsForm">
+                <div class="form-group">
+                    <label>Consultant</label>
+                    <input type="text" id="assignConsultantName" readonly style="background-color: var(--light-color);">
+                </div>
+                <div class="form-group">
+                    <label>Select Students</label>
+                    <div class="students-assignment" id="studentsAssignmentList">
+                        
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Assign Selected Students</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../js/admin-consultants.js"></script>
+</body>
+</html>

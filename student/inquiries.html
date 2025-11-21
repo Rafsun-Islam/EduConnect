@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Inquiries - EduConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/student-inquiries.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html"><h2>🎓 EduConnect</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="applications.html">Applications</a></li>
+                <li><a href="inquiries.html" class="active">Inquiries</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="#" id="logoutBtn" class="btn btn-danger btn-small">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <div class="inquiries-container">
+        <div class="container">
+            
+            <div class="page-header">
+                <h1>My Inquiries</h1>
+                <button id="newInquiryBtn" class="btn btn-primary">+ New Inquiry</button>
+            </div>
+
+            
+            <div id="message" class="message hidden"></div>
+
+            
+            <div id="inquiryFormCard" class="inquiry-form-card hidden">
+                <h2>Submit New Inquiry</h2>
+                <form id="inquiryForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" placeholder="Enter inquiry subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="General">General</option>
+                                <option value="Application">Application</option>
+                                <option value="Visa">Visa</option>
+                                <option value="Financial">Financial</option>
+                                <option value="Course Selection">Course Selection</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Describe your inquiry in detail..." required></textarea>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+                        <button type="button" id="cancelInquiryBtn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            
+            <div class="inquiries-list" id="inquiriesList">
+                
+            </div>
+
+           
+            <div id="emptyState" class="empty-inquiries hidden">
+                <div class="empty-inquiries-icon">💬</div>
+                <h3>No Inquiries Yet</h3>
+                <p>Have questions? Submit an inquiry to get help from our consultants</p>
+                <button class="btn btn-primary btn-large" onclick="document.getElementById('newInquiryBtn').click()">Submit Your First Inquiry</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="../js/student-inquiries.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EduConnect</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html"><h2>🎓 EduConnect</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="universities.html">Universities</a></li>
+                <li><a href="login.html" class="active">Login</a></li>
+                <li><a href="register.html" class="btn-primary">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <section class="login-section">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-box">
+                    <h2>Welcome Back</h2>
+                    <p class="subtitle">Login to access your account</p>
+
+                    <div id="message" class="message hidden"></div>
+
+                    <form id="loginForm" class="login-form">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="remember"> Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Login</button>
+                    </form>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <p class="register-link">
+                        Don't have an account? <a href="register.html">Register here</a>
+                    </p>
+
+                    
+                    <div class="demo-credentials">
+                        <h4>Demo Credentials:</h4>
+                        <div class="demo-grid">
+                            <div class="demo-item">
+                                <strong>Student:</strong>
+                                <p>Email: student@educonnect.com</p>
+                                <p>Password: student123</p>
+                            </div>
+                            <div class="demo-item">
+                                <strong>Consultant:</strong>
+                                <p>Email: consultant@educonnect.com</p>
+                                <p>Password: consultant123</p>
+                            </div>
+                            <div class="demo-item">
+                                <strong>Admin:</strong>
+                                <p>Email: admin@educonnect.com</p>
+                                <p>Password: admin123</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/login.js"></script>
+</body>
+</html>

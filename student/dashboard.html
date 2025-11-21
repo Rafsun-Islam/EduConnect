@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - EduConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/student-dashboard.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html"><h2>🎓 EduConnect</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="applications.html">Applications</a></li>
+                <li><a href="inquiries.html">Inquiries</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="#" id="logoutBtn" class="btn btn-danger btn-small">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <div class="dashboard-container">
+        <div class="container">
+            
+            <div class="dashboard-header">
+                <h1>Welcome back, <span id="studentName">Student</span>! 👋</h1>
+                <p>Here's what's happening with your applications today.</p>
+            </div>
+
+            
+            <div id="message" class="message hidden"></div>
+
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">📝</span>
+                        <span class="stat-title">Total Applications</span>
+                    </div>
+                    <h2 class="stat-value" id="totalApplications">0</h2>
+                </div>
+
+                <div class="stat-card success">
+                    <div class="stat-header">
+                        <span class="stat-icon">✅</span>
+                        <span class="stat-title">Accepted</span>
+                    </div>
+                    <h2 class="stat-value" id="acceptedApplications">0</h2>
+                </div>
+
+                <div class="stat-card warning">
+                    <div class="stat-header">
+                        <span class="stat-icon">⏳</span>
+                        <span class="stat-title">Pending</span>
+                    </div>
+                    <h2 class="stat-value" id="pendingApplications">0</h2>
+                </div>
+
+                <div class="stat-card danger">
+                    <div class="stat-header">
+                        <span class="stat-icon">❌</span>
+                        <span class="stat-title">Rejected</span>
+                    </div>
+                    <h2 class="stat-value" id="rejectedApplications">0</h2>
+                </div>
+            </div>
+
+            
+            <div class="content-grid">
+                
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Recent Applications</h2>
+                        <a href="applications.html" class="btn btn-primary btn-small">View All</a>
+                    </div>
+                    <div class="section-body">
+                        <ul class="recent-list" id="recentApplicationsList">
+                            
+                        </ul>
+                    </div>
+                </div>
+
+                
+                <div>
+                    
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h2>Quick Actions</h2>
+                        </div>
+                        <div class="section-body">
+                            <div class="quick-actions">
+                                <a href="../universities.html" class="action-btn">
+                                    <span class="action-icon">🎓</span>
+                                    <div class="action-content">
+                                        <h3>Browse Universities</h3>
+                                        <p>Explore partner universities</p>
+                                    </div>
+                                </a>
+                                <a href="applications.html" class="action-btn">
+                                    <span class="action-icon">📝</span>
+                                    <div class="action-content">
+                                        <h3>My Applications</h3>
+                                        <p>Track application status</p>
+                                    </div>
+                                </a>
+                                <a href="inquiries.html" class="action-btn">
+                                    <span class="action-icon">💬</span>
+                                    <div class="action-content">
+                                        <h3>Ask a Question</h3>
+                                        <p>Get expert guidance</p>
+                                    </div>
+                                </a>
+                                <a href="profile.html" class="action-btn">
+                                    <span class="action-icon">👤</span>
+                                    <div class="action-content">
+                                        <h3>Update Profile</h3>
+                                        <p>Manage your information</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="section-card" style="margin-top: 1.5rem;">
+                        <div class="section-header">
+                            <h2>Your Consultant</h2>
+                        </div>
+                        <div class="section-body">
+                            <div id="consultantInfo">
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Recent Inquiries</h2>
+                    <a href="inquiries.html" class="btn btn-primary btn-small">View All</a>
+                </div>
+                <div class="section-body">
+                    <ul class="recent-list" id="recentInquiriesList">
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="../js/student-dashboard.js"></script>
+</body>
+</html>

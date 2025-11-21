@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EduConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html"><h2>🎓 EduConnect</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="users.html">Students</a></li>
+                <li><a href="consultants.html">Consultants</a></li>
+                <li><a href="universities.html">Universities</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="#" id="logoutBtn" class="btn btn-danger btn-small">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <div class="dashboard-container">
+        <div class="container">
+            
+            <div class="dashboard-header">
+                <div class="dashboard-header-content">
+                    <div class="dashboard-title">
+                        <h1>Admin Dashboard ⚙️</h1>
+                        <p>Welcome back! Here's your system overview</p>
+                    </div>
+                    <div class="dashboard-actions">
+                        <a href="users.html" class="btn">+ Add Student</a>
+                        <a href="consultants.html" class="btn">+ Add Consultant</a>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="message" class="message hidden"></div>
+
+            
+            <div class="overview-stats">
+                <div class="stat-card students">
+                    <div class="stat-header">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-trend up">+12%</div>
+                    </div>
+                    <div class="stat-body">
+                        <h2 class="stat-value" id="totalStudents">0</h2>
+                        <p class="stat-label">Total Students</p>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-compare">vs last month</span>
+                        <a href="users.html" class="stat-link">View all →</a>
+                    </div>
+                </div>
+
+                <div class="stat-card consultants">
+                    <div class="stat-header">
+                        <div class="stat-icon">👨‍💼</div>
+                        <div class="stat-trend up">+5%</div>
+                    </div>
+                    <div class="stat-body">
+                        <h2 class="stat-value" id="totalConsultants">0</h2>
+                        <p class="stat-label">Consultants</p>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-compare">Active consultants</span>
+                        <a href="consultants.html" class="stat-link">View all →</a>
+                    </div>
+                </div>
+
+                <div class="stat-card applications">
+                    <div class="stat-header">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-trend up">+18%</div>
+                    </div>
+                    <div class="stat-body">
+                        <h2 class="stat-value" id="totalApplications">0</h2>
+                        <p class="stat-label">Applications</p>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-compare">This month</span>
+                        <a href="reports.html" class="stat-link">View report →</a>
+                    </div>
+                </div>
+
+                <div class="stat-card universities">
+                    <div class="stat-header">
+                        <div class="stat-icon">🏛️</div>
+                        <div class="stat-trend up">+3</div>
+                    </div>
+                    <div class="stat-body">
+                        <h2 class="stat-value" id="totalUniversities">0</h2>
+                        <p class="stat-label">Universities</p>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-compare">Partner institutions</span>
+                        <a href="universities.html" class="stat-link">Manage →</a>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="content-grid">
+                
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Recent Activities</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="activities-list" id="activitiesList">
+                           
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div>
+                    
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h2>Quick Stats</h2>
+                        </div>
+                        <div class="section-body">
+                            <div class="quick-stats">
+                                <div class="quick-stat-card">
+                                    <div class="quick-stat-value" id="successRate">0%</div>
+                                    <div class="quick-stat-label">Success Rate</div>
+                                    <div class="quick-stat-description">Accepted applications</div>
+                                </div>
+                                <div class="quick-stat-card">
+                                    <div class="quick-stat-value" id="activeApps">0</div>
+                                    <div class="quick-stat-label">Processing</div>
+                                    <div class="quick-stat-description">Applications in review</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="section-card" style="margin-top: 1.5rem;">
+                        <div class="section-header">
+                            <h2>System Alerts</h2>
+                        </div>
+                        <div class="section-body">
+                            <div class="alerts-list" id="alertsList">
+                                <div class="alert-item info">
+                                    <div class="alert-title">System Status</div>
+                                    <div class="alert-message">All systems operational</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="../js/admin-dashboard.js"></script>
+</body>
+</html>

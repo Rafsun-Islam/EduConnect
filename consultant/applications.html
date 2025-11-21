@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Applications - EduConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/consultant-applications.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html"><h2>🎓 EduConnect</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="students.html">Students</a></li>
+                <li><a href="applications.html" class="active">Applications</a></li>
+                <li><a href="#" id="logoutBtn" class="btn btn-danger btn-small">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <div class="applications-container">
+        <div class="container">
+            
+            <div class="page-header">
+                <h1>Manage Applications</h1>
+                <p>Review and update application status for your students</p>
+            </div>
+
+           
+            <div id="message" class="message hidden"></div>
+
+            
+            <div class="filters-bar">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="searchInput">Search</label>
+                        <input type="text" id="searchInput" placeholder="Search student, university...">
+                    </div>
+                    <div class="filter-group">
+                        <label for="statusFilter">Status</label>
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="Draft">Draft</option>
+                            <option value="Submitted">Submitted</option>
+                            <option value="Processing">Processing</option>
+                            <option value="Accepted">Accepted</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="studentFilter">Student</label>
+                        <select id="studentFilter">
+                            <option value="">All Students</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="universityFilter">University</label>
+                        <select id="universityFilter">
+                            <option value="">All Universities</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <button id="resetFilters" class="btn btn-secondary btn-block">Reset Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="summary-grid">
+                <div class="summary-card draft">
+                    <div class="summary-value" id="draftCount">0</div>
+                    <div class="summary-label">Draft</div>
+                </div>
+                <div class="summary-card processing">
+                    <div class="summary-value" id="processingCount">0</div>
+                    <div class="summary-label">Processing</div>
+                </div>
+                <div class="summary-card accepted">
+                    <div class="summary-value" id="acceptedCount">0</div>
+                    <div class="summary-label">Accepted</div>
+                </div>
+                <div class="summary-card rejected">
+                    <div class="summary-value" id="rejectedCount">0</div>
+                    <div class="summary-label">Rejected</div>
+                </div>
+            </div>
+
+            
+            <div class="table-container">
+                <table class="table" id="applicationsTable">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>University & Course</th>
+                            <th>Status</th>
+                            <th>Applied Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsTableBody">
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+   
+    <div id="updateStatusModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Update Application Status</h2>
+            <form id="updateStatusForm" class="status-update-form">
+                <div class="form-group">
+                    <label>Application Number</label>
+                    <input type="text" id="applicationNumber" readonly style="background-color: var(--light-color);">
+                </div>
+                <div class="form-group">
+                    <label>Select New Status *</label>
+                    <div class="status-options">
+                        <div class="status-option">
+                            <input type="radio" name="status" value="Draft" id="statusDraft">
+                            <label for="statusDraft">📝 Draft</label>
+                        </div>
+                        <div class="status-option">
+                            <input type="radio" name="status" value="Submitted" id="statusSubmitted">
+                            <label for="statusSubmitted">📨 Submitted</label>
+                        </div>
+                        <div class="status-option">
+                            <input type="radio" name="status" value="Processing" id="statusProcessing">
+                            <label for="statusProcessing">⏳ Processing</label>
+                        </div>
+                        <div class="status-option">
+                            <input type="radio" name="status" value="Accepted" id="statusAccepted">
+                            <label for="statusAccepted">✅ Accepted</label>
+                        </div>
+                        <div class="status-option">
+                            <input type="radio" name="status" value="Rejected" id="statusRejected">
+                            <label for="statusRejected">❌ Rejected</label>
+                        </div>
+                        <div class="status-option">
+                            <input type="radio" name="status" value="Withdrawn" id="statusWithdrawn">
+                            <label for="statusWithdrawn">🚫 Withdrawn</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="statusNote">Note (Optional)</label>
+                    <textarea id="statusNote" rows="3" placeholder="Add a note about this status change..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Update Status</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../js/consultant-applications.js"></script>
+</body>
+</html>
